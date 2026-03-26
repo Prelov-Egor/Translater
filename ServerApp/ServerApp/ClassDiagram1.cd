@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="DictionaryServer.MessageManager">
+    <Position X="3.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAIAAAAgAAAAgAAAAAAAAIIAAAAAAAACAAAA=</HashCode>
+      <FileName>MessageManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DictionaryServer.TermEntry">
+    <Position X="5.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAABAgCAAAAAAAAAAAAABAAAAAAAAAAAAAAACAA=</HashCode>
+      <FileName>TermEntry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DictionaryServer.DictionaryManager">
+    <Position X="7" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAgQQAAAAAEAAAiAEUAACAAAIAIAAAAAAAAEAA=</HashCode>
+      <FileName>DictionaryManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DictionaryServer.AccountManager">
+    <Position X="8.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAQAQQAAAAAAAAAAAAJIAAARBAACAAAAAAQAAA=</HashCode>
+      <FileName>AccountManager.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DictionaryServer.Program">
+    <Position X="1.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAABAAAAAAAAAAAEAAAAACAAABAAAAAA=</HashCode>
+      <FileName>Program.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

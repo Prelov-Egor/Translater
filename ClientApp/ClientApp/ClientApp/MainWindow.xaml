@@ -1,0 +1,137 @@
+﻿<Window x:Class="ClientApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Русско-Английский Технический Словарь"
+        Height="650" Width="1100"
+        Background="White" Foreground="Black"
+        FontFamily="Segoe UI" FontSize="14">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Языковая панель -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+                <TextBlock x:Name="LanguageLabelLeft" Text="English" FontWeight="Bold" FontSize="16"/>
+                <Button Content="⇄"
+                        Width="40" Height="30" Margin="10,0"
+                        Click="Swap_Click"
+                        ToolTip="Поменять направление перевода"/>
+                <TextBlock x:Name="LanguageLabelRight" Text="Русский" FontWeight="Bold" FontSize="16"/>
+            </StackPanel>
+
+            <!-- Кнопки справа -->
+            <StackPanel Grid.Column="1" Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,0,10">
+                <Button x:Name="btnMessageAdmin"
+                        Content="Сообщение админу"
+                        Click="btnMessageAdmin_Click"
+                        Visibility="Collapsed"
+                        Width="150" Margin="0,0,0,5"/>
+                <Button x:Name="btnManageTerms"
+                        Content="Управление терминами"
+                        Click="btnManageTerms_Click"
+                        Visibility="Collapsed"
+                        Width="150" Margin="0,0,0,5"/>
+                <Button x:Name="btnReadMessages"
+                        Content="Прочитать сообщения"
+                        Click="btnReadMessages_Click"
+                        Visibility="Collapsed"
+                        Width="150" Margin="0,0,0,5"/>
+                <Button x:Name="btnAccount"
+                        Content="Войти"
+                        Click="btnAccount_Click"
+                        Width="100" Margin="0,0,0,5"/>
+                <Button x:Name="btnClose"
+                        Content="Выход из программы"
+                        Click="btnClose_Click"
+                        Width="150"/>
+                
+            </StackPanel>
+        </Grid>
+
+        <!-- Основная часть -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Ввод + автодоп + категории -->
+            <StackPanel Grid.Column="0" Margin="10,10,10,156">
+                <TextBlock x:Name="lblInput" Text="Ввод (английский)" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtTerm"
+                         Height="30" Margin="0,0,0,5"
+                         TextChanged="txtTerm_TextChanged"/>
+                <ListBox x:Name="lstSuggestions"
+                         Height="80" Margin="0,0,0,10"
+                         SelectionChanged="lstSuggestions_SelectionChanged"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <ComboBox x:Name="cmbMainCategory"
+                              Width="150"
+                              SelectionChanged="cmbMainCategory_SelectionChanged">
+                        <ComboBoxItem Content="Mathematics"/>
+                        <ComboBoxItem Content="Informatics"/>
+                        <ComboBoxItem Content="Physics"/>
+                        <ComboBoxItem Content="Electronics"/>
+                        <ComboBoxItem Content="Engineering"/>
+                    </ComboBox>
+                    <ComboBox x:Name="cmbSubCategory"
+                              Width="150"
+                              Margin="10,0,0,0"
+                              SelectionChanged="cmbSubCategory_SelectionChanged"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Перевод + избранное -->
+            <StackPanel Grid.Column="1" Margin="10,10,10,156">
+                <TextBlock x:Name="lblOutput" Text="Перевод (русский)" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtTranslation"
+                         Height="30" IsReadOnly="True" FontWeight="Bold"
+                         Margin="0,0,0,5"/>
+                <TextBox x:Name="txtExtra"
+                         Height="81" IsReadOnly="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,5"/>
+                <Button x:Name="btnAddFavorite"
+                        Click="AddFavorite_Click"
+                        ToolTip="Сохранить перевод в избранное"
+                        Width="220" Margin="0,0,0,5">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="★" FontSize="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Добавить в избранное"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnTranslate"
+                        Content="Перевести"
+                        Click="Translate_Click"
+                        Width="219" Height="28"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- История и Избранное -->
+        <TabControl Grid.Row="1"
+                    Margin="10,350,-10,10"
+                    Background="#FFF0F0F0"
+                    BorderBrush="#FF3E3E42" Grid.RowSpan="2">
+            <TabItem Header="История">
+                <ListBox x:Name="lstHistory"
+                         SelectionChanged="lstHistory_SelectionChanged"
+                         Background="#FFF0F0F0"/>
+            </TabItem>
+            <TabItem Header="Избранное">
+                <ListBox x:Name="lstFavorites"
+                         SelectionChanged="lstFavorites_SelectionChanged"
+                         Background="#FFF0F0F0"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
